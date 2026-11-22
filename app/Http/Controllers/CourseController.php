@@ -5,15 +5,51 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
-    // Menampilkan daftar kursus
-    public function index()
+    // Menampilkan daftar kursus dengan search, filter, dan pagination
+    public function index(Request $request)
     {
-        $courses = Course::latest()->get();
+        $keyword = trim((string) $request->query('q', ''));
+        $status = $request->query('status', '');
 
-        return view('courses.index', compact('courses'));
+        $query = Course::query();
+
+        // Pencarian berdasarkan kode atau nama kursus
+        if ($keyword !== '') {
+            $query->where(function ($builder) use ($keyword) {
+                $builder->where('code', 'like', "%{$keyword}%")
+                    ->orWhere('name', 'like', "%{$keyword}%");
+            });
+        }
+
+        // Filter berdasarkan status
+        if (in_array($status, ['open', 'closed', 'draft'], true)) {
+            $query->where('status', $status);
+        }
+
+        // Pagination maksimal 10 data per halaman
+        $courses = $query->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        // Statistik seluruh kursus
+        $totalCourses = Course::count();
+        $totalOpen = Course::where('status', 'open')->count();
+        $totalDraft = Course::where('status', 'draft')->count();
+        $totalClosed = Course::where('status', 'closed')->count();
+
+        return view('courses.index', compact(
+            'courses',
+            'keyword',
+            'status',
+            'totalCourses',
+            'totalOpen',
+            'totalDraft',
+            'totalClosed'
+        ));
     }
 
     // Menampilkan form tambah kursus
