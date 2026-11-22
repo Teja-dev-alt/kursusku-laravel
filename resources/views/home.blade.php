@@ -38,7 +38,7 @@
             <div class="hero-info">
 
                 <div class="hero-info-card">
-                    <strong>{{ count($courses) }}+</strong>
+                    <strong>{{ $totalCourses }}+</strong>
                     <span>Pilihan kursus untuk meningkatkan kemampuanmu.</span>
                 </div>
 
@@ -53,6 +53,52 @@
                 </div>
 
             </div>
+        </div>
+    </div>
+</section>
+
+
+{{-- STATISTIK DASHBOARD --}}
+<section class="section" id="statistik">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">DASHBOARD</span>
+
+            <h2>Statistik KursusKu</h2>
+
+            <p>
+                Informasi terkini mengenai aktivitas pembelajaran
+                dan pendaftaran kursus.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>{{ $totalCourses }}</h3>
+                <p>Total Course</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🟢</div>
+                <h3>{{ $openCourses }}</h3>
+                <p>Open Course</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>{{ $totalParticipants }}</h3>
+                <p>Total Participant</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>{{ $totalEnrollments }}</h3>
+                <p>Total Enrollment</p>
+            </div>
+
         </div>
     </div>
 </section>

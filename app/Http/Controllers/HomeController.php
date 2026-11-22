@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
+use App\Models\Participant;
+use App\Models\Enrollment;
+
 class HomeController extends Controller
 {
     public function index()
@@ -10,6 +14,13 @@ class HomeController extends Controller
         $tagline = 'Belajar, daftar, dan kelola kursus dalam satu tempat.';
         $year = date('Y');
 
+        // Statistik dari database
+        $totalCourses = Course::count();
+        $openCourses = Course::where('status', 'open')->count();
+        $totalParticipants = Participant::count();
+        $totalEnrollments = Enrollment::count();
+
+        // Data katalog lama tetap dipertahankan
         $courses = [
             [
                 'code' => 'WEB-01',
@@ -65,7 +76,11 @@ class HomeController extends Controller
             'siteName',
             'tagline',
             'year',
-            'courses'
+            'courses',
+            'totalCourses',
+            'openCourses',
+            'totalParticipants',
+            'totalEnrollments'
         ));
     }
 }
