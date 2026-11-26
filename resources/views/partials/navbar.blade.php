@@ -46,6 +46,12 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('courses.index') }}">
+                        Kursus
+                    </a>
+                </li>
+
                 <li class="nav-item theme-item">
                     <label for="themeSwitcher" class="theme-label">
                         🎨 Tema
@@ -63,6 +69,41 @@
                         <option value="dark">🌙 Gelap</option>
                     </select>
                 </li>
+
+                {{-- BELUM LOGIN : tombol Masuk --}}
+                @guest
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-nav-login" href="{{ route('login') }}">Masuk</a>
+                    </li>
+                @endguest
+
+                {{-- SUDAH LOGIN : menu akun + tombol Keluar --}}
+                @auth
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="nav-link dropdown-toggle user-menu" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="user-avatar">{{ auth()->user()->initials }}</span>
+                            <span class="user-name">{{ \Illuminate\Support\Str::limit(auth()->user()->name, 18) }}</span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li class="dropdown-header">
+                                <strong>{{ auth()->user()->name }}</strong><br>
+                                <small>{{ auth()->user()->email }}</small>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item dropdown-logout">Keluar</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                @endauth
 
             </ul>
 
