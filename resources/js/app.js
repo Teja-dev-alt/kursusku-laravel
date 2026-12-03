@@ -1,5 +1,6 @@
 import './bootstrap';
 import './auth';
+import '../css/staff.css';
 import 'bootstrap';
 import $ from 'jquery';
 

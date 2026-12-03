@@ -24,6 +24,19 @@ class UserSeeder extends Seeder
         );
 
         User::updateOrCreate(
+            ['email' => 'operator@kursusku.test'],
+            [
+                'name'        => 'Operator KursusKu',
+                'username'    => 'operator',
+                'password'    => 'Operator@12345',
+                'role'        => 'operator',
+                'phone'       => '081298765432',
+                'institution' => 'KursusKu UIN',
+                'status'      => 'active',
+            ]
+        );
+
+        User::updateOrCreate(
             ['email' => 'teja@kursusku.test'],
             [
                 'name'        => 'Teja Lesmana Zuhri',

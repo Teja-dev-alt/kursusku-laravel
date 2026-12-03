@@ -32,6 +32,10 @@
                     <a href="#cara-daftar" class="btn btn-secondary">
                         Cara Daftar
                     </a>
+
+                    <a href="{{ route('registration.create') }}" class="btn btn-secondary">
+                        Daftar Sekarang
+                    </a>
                 </div>
             </div>
 

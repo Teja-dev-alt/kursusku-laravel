@@ -41,16 +41,31 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('enrollments.create') }}">
+                    <a class="nav-link" href="{{ route('registration.create') }}">
                         Pendaftaran
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('courses.index') }}">
-                        Kursus
-                    </a>
-                </li>
+                {{-- MENU KELOLA: hanya untuk admin & operator --}}
+                @auth
+                    @if (auth()->user()->isStaff())
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Kelola
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                                <li><a class="dropdown-item" href="{{ route('courses.index') }}">Kursus</a></li>
+                                <li><a class="dropdown-item" href="{{ route('participants.index') }}">Participant</a></li>
+                                <li><a class="dropdown-item" href="{{ route('enrollments.index') }}">Laporan Pendaftaran</a></li>
+                                @if (auth()->user()->isAdmin())
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ route('users.index') }}">Kelola Pengguna</a></li>
+                                @endif
+                            </ul>
+                        </li>
+                    @endif
+                @endauth
 
                 <li class="nav-item theme-item">
                     <label for="themeSwitcher" class="theme-label">
@@ -89,7 +104,8 @@
                         <ul class="dropdown-menu dropdown-menu-end user-dropdown">
                             <li class="dropdown-header">
                                 <strong>{{ auth()->user()->name }}</strong><br>
-                                <small>{{ auth()->user()->email }}</small>
+                                <small>{{ auth()->user()->email }}</small><br>
+                                <small>Role: {{ auth()->user()->role_label }}</small>
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>

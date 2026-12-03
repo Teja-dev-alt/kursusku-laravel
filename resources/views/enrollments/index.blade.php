@@ -191,12 +191,16 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
+                                <th>Foto</th>
                                 <th>Nama Peserta</th>
                                 <th>Email</th>
                                 <th>Kode Kursus</th>
                                 <th>Nama Kursus</th>
                                 <th>Tanggal Mulai</th>
                                 <th>Status</th>
+                                @if (auth()->user()->isAdmin())
+                                    <th>Aksi</th>
+                                @endif
                             </tr>
                         </thead>
 
@@ -204,6 +208,10 @@
                             @foreach ($enrollments as $index => $enrollment)
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
+
+                                    <td>
+                                        <x-avatar :participant="$enrollment->participant" :size="44" />
+                                    </td>
 
                                     <td class="fw-semibold">
                                         {{ $enrollment->participant->name }}
@@ -230,6 +238,17 @@
                                             {{ ucfirst($enrollment->status) }}
                                         </span>
                                     </td>
+
+                                    @if (auth()->user()->isAdmin())
+                                        <td>
+                                            <form action="{{ route('enrollments.destroy', $enrollment) }}" method="POST"
+                                                  onsubmit="return confirm('Hapus pendaftaran ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                                            </form>
+                                        </td>
+                                    @endif
                                 </tr>
                             @endforeach
                         </tbody>

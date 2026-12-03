@@ -89,8 +89,7 @@
         <nav class="auth-links" aria-label="Navigasi cepat">
             <a href="{{ route('home') }}">Beranda</a>
             <a href="{{ route('home') }}#katalog">Katalog</a>
-            <a href="{{ route('enrollments.create') }}">Pendaftaran</a>
-            <a href="{{ route('courses.index') }}">Kursus</a>
+            <a href="{{ route('registration.create') }}">Pendaftaran</a>
         </nav>
 
     </main>

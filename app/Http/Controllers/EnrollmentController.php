@@ -73,6 +73,13 @@ class EnrollmentController extends Controller
             ]
         );
 
+        // Tolak jika kuota kursus sudah penuh
+        if (Course::findOrFail($data['course_id'])->isFull()) {
+            return back()
+                ->withInput()
+                ->withErrors(['course_id' => 'Kuota kursus ini sudah penuh.']);
+        }
+
         $data['status'] = 'registered';
 
         Enrollment::create($data);
@@ -95,5 +102,17 @@ class EnrollmentController extends Controller
             ->get();
 
         return view('enrollments.index', compact('enrollments'));
+    }
+
+    /**
+     * Menghapus pendaftaran (KHUSUS ADMIN).
+     */
+    public function destroy(Enrollment $enrollment)
+    {
+        $enrollment->delete();
+
+        return redirect()
+            ->route('enrollments.index')
+            ->with('success', 'Data pendaftaran berhasil dihapus.');
     }
 }

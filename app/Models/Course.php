@@ -37,4 +37,20 @@ class Course extends Model
             ->withPivot('status')
             ->withTimestamps();
     }
+
+    public function isOpen(): bool
+    {
+        return $this->status === 'open';
+    }
+
+    // Sisa kursi = kuota - jumlah pendaftaran.
+    public function remainingSeats(): int
+    {
+        return max(0, $this->quota - $this->enrollments()->count());
+    }
+
+    public function isFull(): bool
+    {
+        return $this->remainingSeats() <= 0;
+    }
 }

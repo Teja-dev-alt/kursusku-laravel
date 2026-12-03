@@ -33,9 +33,24 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isOperator(): bool
+    {
+        return $this->role === 'operator';
+    }
+
+    // Staff = admin atau operator (boleh masuk area pengelolaan)
+    public function isStaff(): bool
+    {
+        return in_array($this->role, ['admin', 'operator'], true);
+    }
+
     public function getRoleLabelAttribute(): string
     {
-        return $this->isAdmin() ? 'Administrator' : 'Peserta';
+        return match ($this->role) {
+            'admin'    => 'Administrator',
+            'operator' => 'Operator',
+            default    => 'Peserta',
+        };
     }
 
     public function getInitialsAttribute(): string

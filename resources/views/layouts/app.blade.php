@@ -29,6 +29,14 @@
         </div>
     @endif
 
+    @if (session('error'))
+        <div class="container pt-3">
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        </div>
+    @endif
+
     <main>
         @yield('content')
     </main>

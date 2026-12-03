@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use App\Models\Course;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
@@ -9,15 +10,26 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ParticipantController;
+use App\Http\Controllers\PublicRegistrationController;
+use App\Http\Controllers\UserManagementController;
 
 /*
 |--------------------------------------------------------------------------
-| Halaman publik (semua navigasi lama tetap bisa diakses)
+| Halaman publik (tanpa login)
 |--------------------------------------------------------------------------
 */
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Registrasi visitor ke Course (publik, tanpa login)
+Route::get('/daftar', [PublicRegistrationController::class, 'create'])
+    ->name('registration.create');
+Route::post('/daftar', [PublicRegistrationController::class, 'store'])
+    ->middleware('throttle:20,1')
+    ->name('registration.store');
+
+// Halaman preview lama (tetap dipertahankan)
 Route::get('/pendaftaran', function () {
     $courses = [
         1 => ['name' => 'Web Dasar'],
@@ -43,31 +55,14 @@ Route::post('/pendaftaran/preview', function (Request $request) {
         ->withInput();
 })->name('enrollments.preview');
 
-Route::get('/courses/{course}/availability', function (string $course) {
-    $availability = [
-        '1' => [
-            'course' => 'Web Dasar',
-            'remaining' => 12,
-        ],
-        '2' => [
-            'course' => 'PHP Dasar',
-            'remaining' => 8,
-        ],
-        '3' => [
-            'course' => 'Laravel Dasar',
-            'remaining' => 4,
-        ],
-    ];
-
-    abort_unless(isset($availability[$course]), 404);
-
-    return response()->json($availability[$course]);
+// Ketersediaan kursi (AJAX) — sekarang dihitung dari database
+Route::get('/courses/{course}/availability', function (Course $course) {
+    return response()->json([
+        'course'    => $course->name,
+        'remaining' => $course->remainingSeats(),
+        'status'    => $course->status,
+    ]);
 })->name('courses.availability');
-
-Route::resource('courses', CourseController::class);
-
-Route::resource('enrollments', EnrollmentController::class)
-    ->only(['index', 'create', 'store']);
 
 /*
 |--------------------------------------------------------------------------
@@ -90,7 +85,7 @@ Route::middleware('guest')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Halaman setelah login
+| Semua user yang sudah login (admin, operator, peserta)
 |--------------------------------------------------------------------------
 */
 
@@ -102,4 +97,46 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
+
+/*
+|--------------------------------------------------------------------------
+| KHUSUS ADMIN  (hak akses penuh)
+|   - HAPUS Kursus, HAPUS Peserta, HAPUS Pendaftaran
+|   - Kelola akun pengguna & role
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
+        ->name('courses.destroy');
+
+    Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])
+        ->name('participants.destroy');
+
+    Route::delete('/enrollments/{enrollment}', [EnrollmentController::class, 'destroy'])
+        ->name('enrollments.destroy');
+
+    Route::get('/pengguna', [UserManagementController::class, 'index'])->name('users.index');
+    Route::post('/pengguna', [UserManagementController::class, 'store'])->name('users.store');
+    Route::put('/pengguna/{user}', [UserManagementController::class, 'update'])->name('users.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN + OPERATOR (staff)
+|   - Kursus, Peserta, Pendaftaran: lihat, tambah, ubah
+|   - TIDAK BISA menghapus (hapus hanya admin)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+    Route::resource('courses', CourseController::class)
+        ->except(['destroy']);
+
+    Route::resource('participants', ParticipantController::class)
+        ->except(['destroy']);
+
+    Route::resource('enrollments', EnrollmentController::class)
+        ->only(['index', 'create', 'store']);
 });

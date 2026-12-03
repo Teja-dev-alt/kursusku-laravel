@@ -21,6 +21,13 @@
             </a>
         </div>
 
+        @if (auth()->user()->isOperator())
+            <div class="role-banner">
+                <span>🛈</span>
+                <span>Anda login sebagai <strong>Operator</strong>: dapat menambah dan mengubah kursus, tetapi <strong>tidak dapat menghapus</strong> (hapus khusus Administrator).</span>
+            </div>
+        @endif
+
         {{-- Ringkasan seluruh kursus --}}
         <div class="course-summary mb-4">
 
@@ -245,18 +252,20 @@
                                             Edit
                                         </a>
 
-                                        <form
-                                            action="{{ route('courses.destroy', $course) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus kursus ini?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
+                                        @if (auth()->user()->isAdmin())
+                                            <form
+                                                action="{{ route('courses.destroy', $course) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus kursus ini?')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
 
-                                            <button type="submit" class="btn-action action-delete">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                <button type="submit" class="btn-action action-delete">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endif
 
                                     </div>
                                 </td>
