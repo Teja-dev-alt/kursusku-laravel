@@ -61,6 +61,7 @@
                                 @if (auth()->user()->isAdmin())
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item" href="{{ route('users.index') }}">Kelola Pengguna</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('audit-logs.index') }}">Audit Log</a></li>
                                 @endif
                             </ul>
                         </li>

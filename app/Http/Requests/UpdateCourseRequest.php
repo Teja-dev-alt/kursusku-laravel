@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\CourseMediaRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateCourseRequest extends FormRequest
 {
+    use CourseMediaRules;
+
     public function authorize(): bool
     {
         return true;
@@ -16,7 +19,7 @@ class UpdateCourseRequest extends FormRequest
     {
         $course = $this->route('course');
 
-        return [
+        return $this->mediaRules() + [
             'code' => [
                 'required',
                 'string',

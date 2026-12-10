@@ -13,7 +13,8 @@
 
     <form method="POST"
           action="{{ route('courses.update', $course) }}"
-          class="card shadow-sm">
+          class="card shadow-sm"
+          enctype="multipart/form-data">
 
         @csrf
         @method('PUT')
@@ -106,6 +107,8 @@
                     @enderror
                 </div>
             </div>
+
+            @include('courses._image-field')
 
         </div>
 

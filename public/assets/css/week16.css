@@ -1,0 +1,213 @@
+/* =====================================================
+   KursusKu - Week 16
+   Audit Log, Media Kursus (cover/icon/video), Analytics
+   Memakai variabel tema yang sama (--primary, --surface,
+   --text, --muted, --border, --soft-bg, --soft-text, dst)
+   sehingga otomatis mengikuti 5 tema:
+   biru, hijau, ungu, oranye, dan gelap.
+===================================================== */
+
+/* ---------- Badge aksi audit ---------- */
+.audit-badge {
+    display: inline-block;
+    min-width: 66px;
+    text-align: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #fff;
+}
+.audit-create { background: #15803d; }
+.audit-update { background: #2563eb; }
+.audit-delete { background: #dc2626; }
+
+.audit-user       { font-weight: 700; color: var(--text); line-height: 1.2; }
+.audit-user small { display: block; color: var(--muted); font-weight: 500; }
+.audit-desc small { display: block; color: var(--muted); margin-top: 2px; }
+.audit-time       { white-space: nowrap; color: var(--text); }
+.audit-ip         { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); font-size: .85rem; }
+
+.audit-filter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .035);
+}
+.audit-filter .form-label  { font-weight: 600; color: var(--text); margin-bottom: 6px; font-size: .9rem; }
+.audit-filter .form-select,
+.audit-filter .form-control {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.audit-count-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 768px) { .audit-count-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Ikon kursus pada tabel ---------- */
+.course-cell { display: flex; align-items: center; gap: 12px; }
+.course-icon-sm {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+/* ---------- Upload cover / icon / video (form kursus) ---------- */
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.media-grid .media-wide { grid-column: 1 / -1; }
+@media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
+
+.media-card {
+    border: 1px solid var(--border);
+    background: var(--section-bg);
+    border-radius: 16px;
+    padding: 18px;
+}
+.media-card h6 { margin: 0 0 2px; font-weight: 800; color: var(--text); }
+.media-card .media-hint { color: var(--muted); font-size: .82rem; margin: 0; }
+.media-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+
+.media-cover-preview { width: 120px; height: 70px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: var(--soft-bg); flex-shrink: 0; }
+.media-icon-preview  { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border); background: var(--soft-bg); flex-shrink: 0; }
+.media-video-preview { width: 100%; max-height: 240px; border-radius: 12px; background: #000; margin-bottom: 12px; }
+.media-empty {
+    display: flex; align-items: center; justify-content: center;
+    height: 120px; border: 2px dashed var(--border); border-radius: 12px;
+    color: var(--muted); margin-bottom: 12px; font-size: .9rem;
+}
+.media-card .form-control { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+.media-card .form-text    { color: var(--muted); }
+
+/* ---------- Halaman detail kursus ---------- */
+.cd-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    margin-bottom: 24px;
+}
+.cd-hero-text  { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.cd-hero-text h1 { font-size: 2.4rem; font-weight: 800; color: var(--text); margin: 6px 0 0; line-height: 1.1; }
+.cd-hero-text p  { color: var(--muted); font-size: 1.05rem; margin: 0; }
+.cd-hero-cover   { min-height: 300px; background: var(--soft-bg); }
+.cd-hero-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cd-id { display: flex; align-items: center; gap: 14px; }
+.cd-id .course-icon-lg { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 1px solid var(--border); background: var(--soft-bg); }
+.cd-id .cd-code { font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); display: block; margin-top: 4px; }
+@media (max-width: 900px) {
+    .cd-hero { grid-template-columns: 1fr; }
+    .cd-hero-cover { order: -1; min-height: 200px; }
+    .cd-hero-text { padding: 26px; }
+    .cd-hero-text h1 { font-size: 1.8rem; }
+}
+
+.cd-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .035);
+    color: var(--text);
+}
+.cd-card h2 { font-size: 1.5rem; font-weight: 800; margin: 4px 0 12px; color: var(--text); }
+.cd-card .cd-eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: var(--primary); }
+.cd-desc { color: var(--text); white-space: pre-line; line-height: 1.7; }
+.cd-video { width: 100%; border-radius: 14px; background: #000; max-height: 380px; }
+
+.cd-info { list-style: none; margin: 0; padding: 0; }
+.cd-info li {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.cd-info li:last-child { border-bottom: 0; }
+.cd-info .cd-label { display: flex; align-items: center; gap: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.cd-info .cd-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--soft-bg); display: inline-flex; align-items: center; justify-content: center; }
+.cd-info strong { color: var(--text); text-align: right; }
+
+/* ---------- Dashboard analitik ---------- */
+.an-eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: var(--primary); }
+.an-title   { font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 2px 0 0; }
+
+.an-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 992px) { .an-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .an-kpi-row { grid-template-columns: 1fr; } }
+
+.an-kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .035);
+}
+.an-kpi .an-kpi-label { color: var(--muted); font-size: .85rem; }
+.an-kpi .an-kpi-value { color: var(--text); font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-top: 4px; }
+.an-kpi .an-kpi-value.is-text { font-size: 1.15rem; }
+.an-kpi .an-kpi-note  { color: var(--muted); font-size: .78rem; margin-top: 2px; }
+
+.an-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .035);
+}
+.an-card h5 { font-weight: 800; color: var(--text); margin: 0 0 2px; }
+.an-card .an-sub { color: var(--muted); font-size: .85rem; margin-bottom: 16px; }
+
+/* Grafik 1: batang horizontal */
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-meta { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--text); margin-bottom: 4px; }
+.bar-meta strong { color: var(--text); }
+.bar-track { height: 10px; background: var(--soft-bg); border-radius: 999px; overflow: hidden; }
+.bar-fill  { height: 100%; background: var(--primary); border-radius: 999px; min-width: 4px; transition: width .6s ease; }
+
+/* Grafik 2: garis (SVG) */
+.line-chart { width: 100%; height: auto; display: block; background: var(--section-bg); border: 1px solid var(--border); border-radius: 12px; }
+.line-chart .lc-grid  { stroke: var(--border); stroke-width: 1; }
+.line-chart .lc-line  { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.line-chart .lc-area  { fill: var(--primary); opacity: .12; }
+.line-chart .lc-dot   { fill: var(--primary); stroke: var(--surface); stroke-width: 2; }
+.line-chart .lc-val   { fill: var(--text); font-size: 12px; font-weight: 700; text-anchor: middle; }
+.line-chart .lc-label { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+
+/* Grafik 3: donut */
+.donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.donut {
+    width: 170px; height: 170px; border-radius: 50%;
+    position: relative; flex-shrink: 0;
+}
+.donut::after {
+    content: ""; position: absolute; inset: 28px;
+    background: var(--surface); border-radius: 50%;
+}
+.donut-center {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--text); font-weight: 800; font-size: 1.6rem; line-height: 1;
+}
+.donut-center small { font-size: .72rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.donut-legend { list-style: none; margin: 0; padding: 0; color: var(--text); }
+.donut-legend li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .92rem; }
+.donut-legend .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.dot-open   { background: #16a34a; }
+.dot-draft  { background: #f59e0b; }
+.dot-closed { background: #6b7280; }
+
+.progress-mini { height: 8px; background: var(--soft-bg); border-radius: 999px; overflow: hidden; min-width: 110px; }
+.progress-mini > span { display: block; height: 100%; background: #dc2626; border-radius: 999px; }
+.progress-mini.is-warn > span { background: #f59e0b; }
+
+.an-empty { text-align: center; color: var(--muted); padding: 24px 8px; }

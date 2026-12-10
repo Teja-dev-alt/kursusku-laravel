@@ -173,74 +173,7 @@
         </div>
 
         <div class="table-wrapper">
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Kode</th>
-                        <th>Nama Kursus</th>
-                        <th>Biaya</th>
-                        <th>Kuota</th>
-                        <th>Terdaftar</th>
-                        <th>Sisa Kursi</th>
-                        <th>Tanggal Mulai</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @forelse ($courses as $course)
-
-                        @php
-                            $remaining = max(
-                                0,
-                                $course['quota'] - $course['registered']
-                            );
-
-                            $isFull = $remaining <= 0;
-                        @endphp
-
-                        <tr>
-                            <td>{{ $course['code'] }}</td>
-                            <td>{{ $course['name'] }}</td>
-
-                            <td>
-                                Rp{{ number_format($course['fee'], 0, ',', '.') }}
-                            </td>
-
-                            <td>{{ $course['quota'] }}</td>
-                            <td>{{ $course['registered'] }}</td>
-                            <td>{{ $remaining }}</td>
-
-                            <td>
-                                {{ \Carbon\Carbon::parse($course['start_date'])->translatedFormat('d M Y') }}
-                            </td>
-
-                            <td>
-                                @if ($isFull)
-                                    <span class="status-badge badge-full">
-                                        Penuh
-                                    </span>
-                                @else
-                                    <span class="status-badge badge-available">
-                                        Tersedia
-                                    </span>
-                                @endif
-                            </td>
-                        </tr>
-
-                    @empty
-
-                        <tr>
-                            <td colspan="8">
-                                Belum ada kursus yang tersedia.
-                            </td>
-                        </tr>
-
-                    @endforelse
-                </tbody>
-
-            </table>
+            @include('courses.kartu')
         </div>
     </div>
 </section>

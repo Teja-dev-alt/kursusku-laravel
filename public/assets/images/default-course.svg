@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Foto kursus belum tersedia">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g)"/>
+  <circle cx="660" cy="90" r="120" fill="#ffffff" fill-opacity=".08"/>
+  <circle cx="120" cy="420" r="150" fill="#ffffff" fill-opacity=".07"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".85">
+    <path d="M400 180c-40-24-90-30-140-22v150c50-8 100-2 140 22 40-24 90-30 140-22V158c-50-8-100-2-140 22z"/>
+    <path d="M400 180v150"/>
+  </g>
+  <text x="400" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#ffffff" opacity=".9">Foto kursus belum tersedia</text>
+</svg>

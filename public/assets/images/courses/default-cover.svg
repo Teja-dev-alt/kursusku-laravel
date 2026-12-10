@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1000" cy="120" r="210" fill="#fff" opacity=".07"/>
+<text x="600" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="200" fill="#fff" opacity=".9">K</text>
+<text x="600" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="46" fill="#fff">KursusKu UIN</text>
+<text x="600" y="505" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#fff" opacity=".75">Cover belum diunggah</text>
+</svg>

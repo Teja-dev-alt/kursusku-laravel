@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\PublicRegistrationController;
 use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\AuditLogController;
 
 /*
 |--------------------------------------------------------------------------
@@ -104,6 +105,7 @@ Route::middleware('auth')->group(function () {
 | KHUSUS ADMIN  (hak akses penuh)
 |   - HAPUS Kursus, HAPUS Peserta, HAPUS Pendaftaran
 |   - Kelola akun pengguna & role
+|   - Lihat Audit Log aktivitas staff
 |--------------------------------------------------------------------------
 */
 
@@ -120,6 +122,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/pengguna', [UserManagementController::class, 'index'])->name('users.index');
     Route::post('/pengguna', [UserManagementController::class, 'store'])->name('users.store');
     Route::put('/pengguna/{user}', [UserManagementController::class, 'update'])->name('users.update');
+
+    // Audit Log aktivitas Admin/Operator (hanya admin yang boleh melihat)
+    Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit-logs.index');
 });
 
 /*

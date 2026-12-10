@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
@@ -9,6 +10,8 @@ use Illuminate\Support\Str;
 
 class Participant extends Model
 {
+    use Auditable;
+
     public const DEFAULT_AVATAR = 'assets/images/default-avatar.svg';
 
     protected $fillable = [
@@ -62,5 +65,16 @@ class Participant extends Model
         if ($this->photo) {
             Storage::disk('public')->delete($this->photo);
         }
+    }
+
+    // ---- Audit Log ----
+    public function auditModule(): string
+    {
+        return 'Participant';
+    }
+
+    public function auditLabel(): string
+    {
+        return $this->name;
     }
 }

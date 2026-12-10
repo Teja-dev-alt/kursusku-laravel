@@ -8,7 +8,7 @@
 
 <h1 class="h3 mb-3">Tambah Kursus</h1>
 
-<form method="POST" action="{{ route('courses.store') }}" class="card card-body">
+<form method="POST" action="{{ route('courses.store') }}" class="card card-body" enctype="multipart/form-data">
     @csrf
 
     <div class="mb-3">
@@ -130,6 +130,8 @@
             @enderror
         </div>
     </div>
+
+    @include('courses._image-field')
 
     <div class="d-flex gap-2">
         <button class="btn btn-primary" type="submit">

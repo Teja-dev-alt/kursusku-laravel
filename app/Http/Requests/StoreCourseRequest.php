@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\CourseMediaRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCourseRequest extends FormRequest
 {
+    use CourseMediaRules;
+
     public function authorize(): bool
     {
         return true;
@@ -13,7 +16,7 @@ class StoreCourseRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        return $this->mediaRules() + [
             'code' => [
                 'required',
                 'string',

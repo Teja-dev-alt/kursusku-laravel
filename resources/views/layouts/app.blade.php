@@ -15,6 +15,9 @@
         'resources/js/app.js'
     ])
 
+    {{-- Week 16: Audit Log, media kursus, analytics (mengikuti 5 tema) --}}
+    <link rel="stylesheet" href="{{ asset('assets/css/week16.css') }}">
+
 </head>
 
 <body>

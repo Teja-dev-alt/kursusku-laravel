@@ -202,13 +202,23 @@
                                 </td>
 
                                 <td>
-                                    <div class="course-name">
-                                        {{ $course->name }}
-                                    </div>
+                                    <div class="course-cell">
+                                        <img
+                                            class="course-icon-sm"
+                                            src="{{ $course->icon_url }}"
+                                            alt="Icon {{ $course->name }}"
+                                            loading="lazy"
+                                        >
+                                        <div>
+                                            <div class="course-name">
+                                                {{ $course->name }}
+                                            </div>
 
-                                    <small class="course-subtitle">
-                                        Program pembelajaran
-                                    </small>
+                                            <small class="course-subtitle">
+                                                Program pembelajaran
+                                            </small>
+                                        </div>
+                                    </div>
                                 </td>
 
                                 <td class="course-price">
